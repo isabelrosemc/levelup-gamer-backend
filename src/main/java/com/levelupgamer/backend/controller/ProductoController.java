@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
 @RequestMapping("/api/productos")
@@ -40,6 +41,7 @@ public class ProductoController {
     }
 
     // POST: Crear un producto nuevo
+    @SecurityRequirement(name = "bearerAuth")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Producto crearProducto(
@@ -49,6 +51,7 @@ public class ProductoController {
     }
 
     // PUT: Actualizar un producto por código
+    @SecurityRequirement(name = "bearerAuth")
     @PutMapping("/{codigo}")
     public Producto actualizarProducto(
             @PathVariable String codigo,
@@ -58,6 +61,7 @@ public class ProductoController {
     }
 
     // DELETE: Eliminar un producto por código
+    @SecurityRequirement(name = "bearerAuth")
     @DeleteMapping("/{codigo}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void eliminarProducto(@PathVariable String codigo) {

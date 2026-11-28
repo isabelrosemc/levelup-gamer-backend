@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 
 @RestController
 @RequestMapping("/api/categorias")
@@ -28,6 +29,7 @@ public class CategoriaController {
     }
 
     // POST /api/categorias
+    @SecurityRequirement(name = "bearerAuth")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public Categoria crearCategoria(@RequestBody Categoria categoria) {
