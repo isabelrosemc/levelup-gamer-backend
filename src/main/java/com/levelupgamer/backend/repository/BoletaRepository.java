@@ -8,6 +8,7 @@ import java.util.List;
 
 public interface BoletaRepository
         extends JpaRepository<Boleta, Long> {
+    boolean existsByUsuario_Id(Long usuarioId);
 
     List<Boleta> findAllByOrderByFechaDesc();
 
@@ -15,4 +16,5 @@ public interface BoletaRepository
     findByUsuario_EmailIgnoreCaseOrderByFechaDesc(
             String correo
     );
+
 }
