@@ -26,7 +26,7 @@ import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
 
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
-
+import jakarta.servlet.DispatcherType;
 @Configuration
 public class SecurityConfig {
 
@@ -146,16 +146,19 @@ public class SecurityConfig {
             // PERMISOS DE LOS ENDPOINTS
             // ==================================
 
-            .authorizeHttpRequests(auth -> auth
+        .authorizeHttpRequests(auth -> auth
 
-                // ----------------------------------
-                // CORS PREFLIGHT
-                // ----------------------------------
+            // Permitir que Spring Boot procese los errores
+            // sin convertirlos en respuestas 401
+            .dispatcherTypeMatchers(
+                DispatcherType.ERROR
+            ).permitAll()
 
-                .requestMatchers(
-                    HttpMethod.OPTIONS,
-                    "/**"
-                ).permitAll()
+            // CORS PREFLIGHT
+            .requestMatchers(
+                HttpMethod.OPTIONS,
+                "/**"
+            ).permitAll()
 
                 // ----------------------------------
                 // SWAGGER
